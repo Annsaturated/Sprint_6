@@ -1,0 +1,10 @@
+echo "# Python cache
+__pycache__/
+*.pyc
+
+# Allure reports
+allure-results/
+allure-report/
+
+# pytest cache
+.pytest_cache/" >> .gitignore
