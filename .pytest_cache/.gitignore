@@ -1,0 +1,7 @@
+echo "# Allure reports
+allure-results/
+allure-report/
+allure/
+
+# pytest cache
+.pytest_cache/" >> .gitignore

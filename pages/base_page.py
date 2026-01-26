@@ -1,7 +1,10 @@
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 import allure
+from urls import BASE_URL
+from locators.locators_main_page import MainPageLocators
 
 class BasePage:
     def __init__(self, driver):
@@ -14,6 +17,12 @@ class BasePage:
         
     def scroll_to_element(self, element):
         self.driver.execute_script("arguments[0].scrollIntoView(true);", element)
+
+    def scroll_to_element_by_locator(self, locator):
+    # Прокрутить до элемента по локатору
+        with allure.step(f"Прокрутка до элемента {locator}"):
+            element = self.find_element(locator)
+            self.driver.execute_script("arguments[0].scrollIntoView();", element)
  
     def click_element(self, locator):
         with allure.step(f"Клик по элементу {locator}"):
