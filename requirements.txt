@@ -1,0 +1,4 @@
+echo "pytest>=7.0.0
+allure-pytest>=2.15.3
+selenium>=4.0.0
+pytest-order>=1.3.0" > requirements.txt
