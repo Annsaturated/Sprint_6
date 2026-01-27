@@ -1,10 +1,7 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 import allure
-import pytest
 from locators.locators_order_page import OrderPageLocators
-from locators.locators_main_page import MainPageLocators
-
 
 class OrderPage(BasePage):
     
@@ -39,12 +36,11 @@ class OrderPage(BasePage):
     def get_order_confirmation_text(self):
         return self.get_text(OrderPageLocators.ORDER_SUCCESS_TEXT)
     
-
     @allure.step("Заполнить данные аренды: дата={delivery_date}, период={rental_period}, цвет={color}, комментарий={comment}")
-    def fill_rental_info(self, delivery_date, rental_period, color, comment):
+    def fill_rental_info(self, delivery_date, color, rental_period, comment):
     # Дата доставки 
-        date_field = self.find_element(OrderPageLocators.DATE_INPUT)
-        date_field.click()
+        delivery_date = self.find_element(OrderPageLocators.DATE_INPUT)
+        delivery_date.click()
         
         self.click_element(OrderPageLocators. TODAY_DATE_OPTION)
     
@@ -53,18 +49,13 @@ class OrderPage(BasePage):
     
     # Выбор конкретного периода
         period_locator = self._get_rental_period_locator(rental_period)
-        if period_locator:
-            self.click_element(period_locator)
+        self.click_element(period_locator)
     
     # Выбор цвета
-        if color == "серая безысходность":
-            self.click_element(OrderPageLocators.COLOR_GRAY_CHECKBOX)
-        elif color == "чёрный жемчуг":
-            self.click_element(OrderPageLocators.COLOR_BLACK_CHECKBOX)
-    
+        self.click_element(OrderPageLocators.COLOR_GRAY_CHECKBOX)
+        
     # Комментарий (только если не None)
-        if comment:
-            self.find_element(OrderPageLocators.COMMENT_INPUT).send_keys(comment)
+        self.find_element(OrderPageLocators.COMMENT_INPUT).send_keys(comment)
     
     def _get_rental_period_locator(self, period_text):
         

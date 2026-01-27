@@ -25,23 +25,14 @@ class TestLogoNavigation:
         main_page = MainPage(driver)
         main_page.open()
     
-        original_window = driver.current_window_handle
+    # Запоминаем текущее окно через метод Page Object
+        original_window = main_page.get_current_window_handle()
     
+    # Кликаем на логотип через метод Page Object
         main_page.click_yandex_logo()
+
+        current_url = main_page.get_current_url()
     
-        from selenium.webdriver.support.ui import WebDriverWait
-    
-        WebDriverWait(driver, 20).until(lambda d: len(d.window_handles) > 1)
-    
-        for window in driver.window_handles:
-            if window != original_window:
-                driver.switch_to.window(window)
-            break
-    
-        WebDriverWait(driver, 20).until(lambda d: "dzen.ru" in d.current_url)
-    
-        assert "dzen.ru" in driver.current_url, \
-            f"Логотип Яндекс должен открывать Дзен (dzen.ru), но открыл: {driver.current_url}"
-        
-        driver.close()
-        driver.switch_to.window(original_window)
+    # Проверяем, что открылся Dzen
+        assert "dzen.ru" in current_url, \
+        f"Логотип Яндекс должен открывать Дзен (dzen.ru), но открыл: {current_url}"

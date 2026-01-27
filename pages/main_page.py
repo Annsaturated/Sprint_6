@@ -4,19 +4,12 @@ import allure
 from urls import BASE_URL
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators_main_page import MainPageLocators
-from locators.locators_order_page import OrderPageLocators
 
 class MainPage(BasePage):
  
     def __init__(self, driver):
         super().__init__(driver)
-        self.driver = driver
 
-    @allure.step("Открыть главную страницу")
-    def open(self):
-        self.driver.get(BASE_URL)
-        return self
-    
     @allure.step("Закрыть cookie-баннер, если есть")
     def close_cookie_banner(self):
         with allure.step("Проверить наличие cookie-баннера"):
@@ -26,7 +19,7 @@ class MainPage(BasePage):
                 )
                 if cookie_button.is_displayed():
                     with allure.step("Закрыть cookie-баннер"):
-                        self.driver.execute_script("arguments[0].click();", cookie_button)
+                        self.execute_script("arguments[0].click();", cookie_button)
                         # Вместо print используем allure.attach для отчёта
                         allure.attach(
                             "Cookie-баннер успешно закрыт",
@@ -58,7 +51,7 @@ class MainPage(BasePage):
     
         with allure.step("Кликнуть на вопрос"):
             element = self.find_element(question_locator)
-            self.driver.execute_script("arguments[0].click();", element)
+            self.execute_script("arguments[0].click();", element)
     
     # Ожидаем открытия ответа
         with allure.step("Ожидать открытия ответа"):
@@ -83,12 +76,25 @@ class MainPage(BasePage):
     def click_second_order_button(self):
         with allure.step("Прокрутить к нижней части страницы"):
             element = self.find_element(MainPageLocators.ORDER_BUTTON_SECOND)
-            self.driver.execute_script("arguments[0].click();", element)
+            self.execute_script("arguments[0].click();", element)
     
     @allure.step("Нажать на логотип Самоката")
     def click_scooter_logo(self):
          self.click_element(MainPageLocators.SCOOTER_LOGO)
     
-    @allure.step("Нажать на логотип Яндекс")
+    @allure.step("Кликнуть на логотип Яндекс и переключиться на Dzen")
     def click_yandex_logo(self):
-       self.click_element(MainPageLocators.YANDEX_LOGO)
+        # Запоминаем текущее окно
+        original_window = self.get_current_window_handle()
+        
+        # Кликаем на логотип
+        self.click_element(MainPageLocators.YANDEX_LOGO)
+        
+        # Ждем открытия нового окна
+        self.wait_for_new_window()
+        
+        # Переключаемся на новое окно (Dzen)
+        self.switch_to_new_window()
+        
+        # Ждем загрузки Dzen
+        self.wait_for_url_contains("dzen.ru")

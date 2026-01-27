@@ -15,5 +15,5 @@ class MainPageLocators:
     ORDER_BUTTON_SECOND = (By.XPATH, "//button[@class='Button_Button__ra12g Button_Middle__1CSJM']")
 
     # Логотипы
-    SCOOTER_LOGO = (By.XPATH, "//a[@class='Header_LogoScooter__3lsAR']")
+    SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoScooter')]")
     YANDEX_LOGO = (By.XPATH, "//a[@class='Header_LogoYandex__3TSOI']")
